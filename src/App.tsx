@@ -10,7 +10,6 @@ import { CommissionCTA } from './components/CommissionCTA';
 import { Footer } from './components/Footer';
 import {
   CommissionModal,
-  ArtworkDetailModal,
   CartDrawer,
   FloatingWhatsAppButton,
   type CartItem,
@@ -33,7 +32,6 @@ export const App: React.FC = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const [commissionOpen, setCommissionOpen] = useState(false);
   const [commissionPreset, setCommissionPreset] = useState<string | undefined>(undefined);
-  const [detailArtwork, setDetailArtwork] = useState<ArtworkItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -190,7 +188,6 @@ export const App: React.FC = () => {
                   index={idx}
                   isWishlisted={wishlist.includes(art.id)}
                   onToggleWishlist={toggleWishlist}
-                  onViewDetails={setDetailArtwork}
                   onAddToCart={addToCart}
                 />
               ))}
@@ -240,7 +237,6 @@ export const App: React.FC = () => {
                   index={idx}
                   isWishlisted={wishlist.includes(art.id)}
                   onToggleWishlist={toggleWishlist}
-                  onViewDetails={setDetailArtwork}
                   onAddToCart={addToCart}
                 />
               ))}
@@ -265,14 +261,6 @@ export const App: React.FC = () => {
         isOpen={commissionOpen}
         initialCategory={commissionPreset}
         onClose={() => setCommissionOpen(false)}
-      />
-
-      {/* Artwork Detail Modal */}
-      <ArtworkDetailModal
-        artwork={detailArtwork}
-        onClose={() => setDetailArtwork(null)}
-        onAddToCart={addToCart}
-        onCommissionSimilar={(art) => openCommission(art.categoryLabel)}
       />
 
       {/* Art Bag Drawer (with Customer Details -> WhatsApp Enquiry) */}

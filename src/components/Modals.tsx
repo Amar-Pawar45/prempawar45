@@ -6,7 +6,6 @@ import {
   Trash2,
   Plus,
   Minus,
-  Sparkles,
   ArrowRight,
   Frame,
   MessageCircle,
@@ -309,138 +308,7 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
   );
 };
 
-/* 2. Artwork Detail Modal -> Bag-First Flow */
-interface ArtworkDetailModalProps {
-  artwork: ArtworkItem | null;
-  onClose: () => void;
-  onAddToCart: (artwork: ArtworkItem) => void;
-  onCommissionSimilar: (artwork: ArtworkItem) => void;
-}
-
-export const ArtworkDetailModal: React.FC<ArtworkDetailModalProps> = ({
-  artwork,
-  onClose,
-  onAddToCart,
-  onCommissionSimilar,
-}) => {
-  return (
-    <AnimatePresence>
-      {artwork && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.94 }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl rounded-3xl bg-[#FFFDF9] border border-[#DFD6C5] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2"
-          >
-            <div className="bg-[#091E1A] aspect-[3/4] md:aspect-auto flex items-center justify-center overflow-hidden">
-              {artwork.image ? (
-                <img
-                  src={artwork.image}
-                  alt={artwork.title}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="p-8 text-center text-[#F3D37A] flex flex-col items-center">
-                  <Frame className="w-12 h-12 mb-3 text-[#D4AF37]" />
-                  <p className="font-serif text-lg font-bold">{artwork.categoryLabel}</p>
-                  <p className="text-xs text-stone-400 mt-1">
-                    Custom painting slot — image coming soon
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-full bg-[#D4AF37]/15 text-[#8A6D11] text-[10px] font-bold uppercase tracking-wider">
-                    {artwork.categoryLabel}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="p-1.5 rounded-full hover:bg-stone-100 text-stone-500 cursor-pointer"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                <h3 className="font-serif text-2xl font-bold text-[#132A24] mt-3 leading-snug">
-                  {artwork.title}
-                </h3>
-                <p className="text-xs text-[#6B705C] mt-1">{artwork.mediumSize}</p>
-
-                <div className="flex items-baseline gap-2 mt-4 pb-4 border-b border-[#E6DFD3]">
-                  <span className="text-xs font-semibold text-[#6B705C]">
-                    {artwork.pricePrefix}
-                  </span>
-                  <span className="text-2xl font-extrabold text-[#132A24]">
-                    ₹{artwork.price.toLocaleString('en-IN')}
-                  </span>
-                  {artwork.mrp && (
-                    <span className="text-sm text-stone-400 line-through">
-                      ₹{artwork.mrp.toLocaleString('en-IN')}
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-sm text-[#4A554C] leading-relaxed mt-4">
-                  {artwork.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {artwork.specs.map((spec) => (
-                    <span
-                      key={spec}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6EE] border border-[#E6DFD3] text-xs font-medium text-[#132A24]"
-                    >
-                      <Sparkles className="w-3 h-3 text-[#B8860B]" />
-                      {spec}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAddToCart(artwork);
-                    onClose();
-                  }}
-                  className="w-full py-3 rounded-xl bg-[#0F3D34] hover:bg-[#091E1A] text-white font-bold text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#F3D37A]" />
-                  <span>Add Painting to Bag &amp; Enquire</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onCommissionSimilar(artwork);
-                  }}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] font-bold text-sm cursor-pointer"
-                >
-                  Customise Size / Personalisation
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-/* 3. Slide-Over Art Bag Drawer -> Collects Customer Name & Number, sends ALL listed paintings to WhatsApp */
+/* 2. Slide-Over Art Bag Drawer -> Collects Customer Name & Number, sends ALL listed paintings to WhatsApp */
 interface CartDrawerProps {
   isOpen: boolean;
   items: CartItem[];

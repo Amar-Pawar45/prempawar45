@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Star, Sparkles, Frame, ShoppingBag, Eye } from 'lucide-react';
+import { Heart, Star, Sparkles, Frame, ShoppingBag } from 'lucide-react';
 import type { ArtworkItem } from '../data/artworks';
 
 interface ArtworkCardProps {
@@ -8,7 +8,6 @@ interface ArtworkCardProps {
   index: number;
   isWishlisted: boolean;
   onToggleWishlist: (id: string) => void;
-  onViewDetails: (artwork: ArtworkItem) => void;
   onAddToCart: (artwork: ArtworkItem) => void;
 }
 
@@ -23,7 +22,6 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
   index,
   isWishlisted,
   onToggleWishlist,
-  onViewDetails,
   onAddToCart,
 }) => {
   return (
@@ -36,10 +34,7 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
       className="group bg-[#FFFDF9] rounded-2xl border border-[#E5DDD0] shadow-[0_4px_20px_rgba(15,61,52,0.06)] hover:shadow-[0_14px_34px_rgba(15,61,52,0.14)] transition-shadow duration-300 overflow-hidden flex flex-col"
     >
       {/* Media Container (aspect-[3/4]) */}
-      <div
-        onClick={() => onViewDetails(artwork)}
-        className="relative aspect-[3/4] bg-[#F2ECE1] overflow-hidden cursor-pointer flex items-center justify-center p-2"
-      >
+      <div className="relative aspect-[3/4] bg-[#F2ECE1] overflow-hidden flex items-center justify-center p-2">
         {artwork.image ? (
           <img
             src={artwork.image}
@@ -101,10 +96,7 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
       {/* Card Body */}
       <div className="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#F4EFE4] p-3 sm:p-4">
         <div>
-          <h3
-            onClick={() => onViewDetails(artwork)}
-            className="font-serif text-xs sm:text-base font-bold text-[#132A24] line-clamp-2 leading-snug cursor-pointer hover:text-[#9A7B16] transition-colors"
-          >
+          <h3 className="font-serif text-xs sm:text-base font-bold text-[#132A24] line-clamp-2 leading-snug">
             {artwork.title}
           </h3>
 
@@ -171,25 +163,15 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
             </span>
           </div>
 
-          {/* Bag-First Action Buttons */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => onAddToCart(artwork)}
-              className="group/btn flex-1 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-[#0F3D34] hover:bg-[#091E1A] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 min-h-[38px] sm:min-h-[42px] cursor-pointer"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#F3D37A] shrink-0" />
-              <span>Add to Bag</span>
-            </button>
-            <button
-              type="button"
-              aria-label="View Painting Details"
-              onClick={() => onViewDetails(artwork)}
-              className="w-[38px] h-[38px] sm:w-[42px] sm:h-[42px] rounded-xl border border-[#D8CEBE] bg-white hover:bg-[#FAF6EE] hover:border-[#D4AF37] text-[#132A24] flex items-center justify-center transition-colors active:scale-95 cursor-pointer shrink-0"
-            >
-              <Eye className="w-4 h-4" />
-            </button>
-          </div>
+          {/* Bag-First Action Button */}
+          <button
+            type="button"
+            onClick={() => onAddToCart(artwork)}
+            className="group/btn w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl bg-[#0F3D34] hover:bg-[#091E1A] text-white text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 min-h-[40px] sm:min-h-[42px] cursor-pointer"
+          >
+            <ShoppingBag className="w-3.5 h-3.5 text-[#F3D37A] shrink-0" />
+            <span>Add to Bag</span>
+          </button>
         </div>
       </div>
     </motion.article>
