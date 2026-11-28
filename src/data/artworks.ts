@@ -3,7 +3,8 @@ export type ArtworkCategory =
   | 'figurative'
   | 'landscapes'
   | 'wildlife'
-  | 'contemporary';
+  | 'contemporary'
+  | 'blood';
 
 export interface ArtworkItem {
   id: string;
@@ -96,6 +97,13 @@ export const CATEGORY_CIRCLES: {
     mobileLabel: 'Contemporary',
     image: '/images/artworks/collection/art-15.jpg',
     ringGradient: 'from-[#132A24] to-[#D4AF37]',
+  },
+  {
+    id: 'blood',
+    label: 'Blood Paintings',
+    mobileLabel: 'Blood Art',
+    image: '/images/artworks/collection/art-blood-01.jpg',
+    ringGradient: 'from-rose-700 to-[#D4AF37]',
   },
 ];
 
@@ -662,5 +670,29 @@ export const ARTWORKS: ArtworkItem[] = [
     description:
       'Warm parchment-gold sky and textured earthen cliffs alive with delicate lavender butterflies drifting across tranquil mountain crevices.',
     isFeatured: true,
+  },
+  {
+    id: 'art-blood-family-portrait',
+    title: 'Bespoke Family Trio Blood Portrait (Framed)',
+    category: 'blood',
+    categoryLabel: 'Blood Painting',
+    image: '/images/artworks/collection/art-blood-01.jpg',
+    badgePrimary: 'Custom Blood Art',
+    badgeSecondary: 'Gallery Framed',
+    rating: '5.0',
+    assuredLabel: '100% Handmade',
+    mediumSize: 'Hand-Painted Blood Portrait • Framed',
+    specs: ['Archival Seal', 'Royal Gold Frame'],
+    price: 8500,
+    pricePrefix: 'From',
+    mrp: 11000,
+    discountLabel: '23% OFF',
+    customNote: 'Custom single, couple & family portraits',
+    availabilityText: 'Custom Order Open',
+    availabilityTag: 'Blood Painting',
+    description:
+      'Intimately hand-painted bespoke blood portrait finished with archival protective sealing and an ornate gold gallery frame—crafted on demand from your cherished photographs.',
+    isFeatured: true,
+    isNewArrival: true,
   },
 ];

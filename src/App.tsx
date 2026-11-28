@@ -23,6 +23,7 @@ const FILTER_TABS: { id: ArtworkCategory; label: string }[] = [
   { id: 'landscapes', label: 'Nature & Landscapes' },
   { id: 'wildlife', label: 'Wildlife & Vastu' },
   { id: 'contemporary', label: 'Contemporary & Folk' },
+  { id: 'blood', label: 'Blood Paintings' },
 ];
 
 export const App: React.FC = () => {
