@@ -304,9 +304,9 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-sm shadow-lg shadow-[#25D366]/25 hover:-translate-y-0.5 transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-lg shadow-[#25D366]/25 hover:-translate-y-0.5 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>Send Commission Enquiry on WhatsApp</span>
               </button>
             </form>
