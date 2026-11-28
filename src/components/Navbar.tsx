@@ -12,7 +12,7 @@ import {
   Sparkles,
   User,
 } from 'lucide-react';
-import { STUDIO_INFO } from '../data/artworks';
+import { STUDIO_INFO, getWhatsAppUrl } from '../data/artworks';
 
 interface NavbarProps {
   activeNav: string;
@@ -79,28 +79,44 @@ export const Navbar: React.FC<NavbarProps> = ({
               {STUDIO_INFO.announcement}
             </p>
           </div>
-          <div className="hidden sm:flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            {/* 1st: Calling */}
             <a
               href={`tel:+${STUDIO_INFO.phoneRaw}`}
-              className="flex items-center gap-1.5 text-[#F3D37A] hover:text-white font-semibold transition-colors"
+              title={`Call ${STUDIO_INFO.phoneDisplay}`}
+              aria-label={`Call ${STUDIO_INFO.phoneDisplay}`}
+              className="w-7 h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/10 hover:border-[#D4AF37]/50 flex items-center justify-center text-[#F3D37A] hover:scale-110 transition-all duration-200"
             >
-              <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>{STUDIO_INFO.phoneDisplay}</span>
+              <Phone className="w-3.5 h-3.5" />
             </a>
-            <span className="text-white/20">|</span>
+
+            {/* 2nd: WhatsApp */}
             <a
-              href={`mailto:${STUDIO_INFO.email}`}
-              className="flex items-center gap-1.5 text-stone-300 hover:text-white transition-colors"
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`WhatsApp ${STUDIO_INFO.phoneDisplay}`}
+              aria-label="WhatsApp Enquiry"
+              className="w-7 h-7 rounded-full bg-white/[0.06] hover:bg-[#25D366]/20 border border-white/10 hover:border-[#25D366]/60 flex items-center justify-center text-[#25D366] hover:scale-110 transition-all duration-200"
             >
-              <Mail className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>{STUDIO_INFO.email}</span>
+              <svg
+                viewBox="0 0 32 32"
+                fill="currentColor"
+                className="w-3.5 h-3.5"
+                aria-hidden="true"
+              >
+                <path d="M16.002 2.667C8.638 2.667 2.668 8.637 2.668 16c0 2.353.615 4.65 1.784 6.674L2.668 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333c7.364 0 13.334-5.97 13.334-13.333S23.366 2.667 16.002 2.667zm7.756 18.815c-.325.915-1.908 1.751-2.633 1.86-.672.101-1.523.144-2.456-.153-.566-.18-1.292-.42-2.226-.823-3.916-1.691-6.473-5.637-6.669-5.897-.195-.26-1.592-2.118-1.592-4.041 0-1.922 1.007-2.867 1.364-3.257.358-.391.78-.488 1.04-.488.26 0 .52.002.748.013.24.012.562-.091.879.671.325.781 1.105 2.7 1.202 2.895.098.195.163.423.033.683-.13.26-.195.423-.391.651-.195.228-.411.509-.586.683-.195.195-.399.406-.171.797.228.39 1.012 1.67 2.173 2.705 1.492 1.331 2.751 1.744 3.142 1.939.39.195.618.163.846-.098.228-.26.975-1.138 1.235-1.528.26-.391.52-.325.878-.195.358.13 2.277 1.074 2.668 1.269.39.195.651.293.748.456.098.163.098.943-.227 1.858z" />
+              </svg>
             </a>
-            <span className="text-white/20">|</span>
+
+            {/* 3rd: Instagram */}
             <a
               href={STUDIO_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-pink-300 hover:text-white transition-colors"
+              title={`Instagram ${STUDIO_INFO.instagramHandle}`}
+              aria-label={`Instagram ${STUDIO_INFO.instagramHandle}`}
+              className="w-7 h-7 rounded-full bg-white/[0.06] hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/60 flex items-center justify-center text-pink-400 hover:scale-110 transition-all duration-200"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -109,14 +125,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-3.5 h-3.5 text-pink-400"
+                className="w-3.5 h-3.5"
                 aria-hidden="true"
               >
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
-              <span>{STUDIO_INFO.instagramHandle}</span>
+            </a>
+
+            {/* 4th: Email */}
+            <a
+              href={`mailto:${STUDIO_INFO.email}`}
+              title={`Email ${STUDIO_INFO.email}`}
+              aria-label={`Email ${STUDIO_INFO.email}`}
+              className="w-7 h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/10 hover:border-[#D4AF37]/50 flex items-center justify-center text-[#F3D37A] hover:scale-110 transition-all duration-200"
+            >
+              <Mail className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
