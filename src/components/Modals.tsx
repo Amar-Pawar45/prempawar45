@@ -178,9 +178,13 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
                   <input
                     required
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
+                    title="Please enter a 10-digit mobile number"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98XXX XXXXX"
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                    placeholder="10-digit mobile number"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8CEBE] text-sm focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>
@@ -505,9 +509,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <input
                     required
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
+                    title="Please enter a 10-digit mobile number"
                     value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="Mobile / WhatsApp *"
+                    onChange={(e) =>
+                      setCustomerPhone(e.target.value.replace(/\D/g, '').slice(0, 10))
+                    }
+                    placeholder="10-digit Mobile *"
                     className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE] text-xs focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>
