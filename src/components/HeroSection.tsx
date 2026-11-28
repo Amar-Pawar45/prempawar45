@@ -67,12 +67,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <img
           src="/images/banners/hero-bg.jpg"
           alt=""
-          className="w-full h-full object-cover object-center opacity-80"
+          className="w-full h-full object-cover object-center opacity-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#051411]/85 via-[#091E1A]/45 to-[#091E1A]/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#051411]/60 via-transparent to-[#051411]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#051411]/75 via-[#091E1A]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#051411]/45 via-transparent to-transparent" />
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-[28rem] h-[28rem] rounded-full bg-emerald-700/15 blur-3xl" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
