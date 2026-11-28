@@ -172,7 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium">
+          <nav className="hidden md:flex items-center space-x-4 lg:space-x-7 text-xs lg:text-sm font-medium">
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.id;
               return (
@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-1 transition-colors cursor-pointer ${
+                  className={`relative py-1 whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
                       ? 'text-[#F3D37A] font-semibold'
                       : 'text-stone-300 hover:text-white'
@@ -204,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenCommission}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] text-xs font-bold shadow-sm shadow-[#D4AF37]/25 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] text-xs font-bold whitespace-nowrap shrink-0 shadow-sm shadow-[#D4AF37]/25 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer"
             >
               <span>Book Commission</span>
             </button>

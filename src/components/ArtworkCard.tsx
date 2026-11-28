@@ -170,8 +170,8 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
             {artwork.customNote}
           </p>
 
-          <div className="flex items-center justify-between gap-2 mt-2.5 mb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-emerald-800">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 mt-2.5 mb-2.5">
+            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-emerald-800 leading-tight">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               {artwork.availabilityText}
             </span>
