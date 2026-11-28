@@ -552,3 +552,64 @@ export const FloatingWhatsAppButton: React.FC = () => (
     </svg>
   </a>
 );
+
+/* 5. Fullscreen Artwork Lightbox Modal */
+export const FullscreenArtworkModal: React.FC<{
+  artwork: ArtworkItem | null;
+  onClose: () => void;
+}> = ({ artwork, onClose }) => {
+  useEffect(() => {
+    if (!artwork) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [artwork, onClose]);
+
+  return (
+    <AnimatePresence>
+      {artwork && artwork.image && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close fullscreen view"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <motion.img
+            initial={{ scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.94, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            src={artwork.image}
+            alt={artwork.title}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
+          />
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mt-4 text-center max-w-xl px-4"
+          >
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3D37A]">
+              {artwork.categoryLabel}
+            </p>
+            <h3 className="font-serif text-base sm:text-xl font-bold text-white mt-0.5">
+              {artwork.title}
+            </h3>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};

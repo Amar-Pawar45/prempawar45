@@ -12,6 +12,7 @@ import {
   CommissionModal,
   CartDrawer,
   FloatingWhatsAppButton,
+  FullscreenArtworkModal,
   type CartItem,
 } from './components/Modals';
 import { ARTWORKS, type ArtworkCategory, type ArtworkItem } from './data/artworks';
@@ -32,6 +33,7 @@ export const App: React.FC = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const [commissionOpen, setCommissionOpen] = useState(false);
   const [commissionPreset, setCommissionPreset] = useState<string | undefined>(undefined);
+  const [fullscreenArtwork, setFullscreenArtwork] = useState<ArtworkItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -189,6 +191,7 @@ export const App: React.FC = () => {
                   isWishlisted={wishlist.includes(art.id)}
                   onToggleWishlist={toggleWishlist}
                   onAddToCart={addToCart}
+                  onFullscreen={setFullscreenArtwork}
                 />
               ))}
             </div>
@@ -238,6 +241,7 @@ export const App: React.FC = () => {
                   isWishlisted={wishlist.includes(art.id)}
                   onToggleWishlist={toggleWishlist}
                   onAddToCart={addToCart}
+                  onFullscreen={setFullscreenArtwork}
                 />
               ))}
             </div>
@@ -270,6 +274,12 @@ export const App: React.FC = () => {
         onClose={() => setCartOpen(false)}
         onUpdateQty={updateCartQty}
         onRemove={removeFromCart}
+      />
+
+      {/* Fullscreen Artwork Lightbox */}
+      <FullscreenArtworkModal
+        artwork={fullscreenArtwork}
+        onClose={() => setFullscreenArtwork(null)}
       />
 
       {/* Toast Notification */}

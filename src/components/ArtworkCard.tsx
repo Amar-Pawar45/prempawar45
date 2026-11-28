@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Star, Sparkles, Frame, ShoppingBag } from 'lucide-react';
+import { Heart, Star, Sparkles, Frame, ShoppingBag, Maximize2 } from 'lucide-react';
 import type { ArtworkItem } from '../data/artworks';
 
 interface ArtworkCardProps {
@@ -9,6 +9,7 @@ interface ArtworkCardProps {
   isWishlisted: boolean;
   onToggleWishlist: (id: string) => void;
   onAddToCart: (artwork: ArtworkItem) => void;
+  onFullscreen?: (artwork: ArtworkItem) => void;
 }
 
 const PLACEHOLDER_STYLES = {
@@ -23,6 +24,7 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
   isWishlisted,
   onToggleWishlist,
   onAddToCart,
+  onFullscreen,
 }) => {
   return (
     <motion.article
@@ -77,20 +79,35 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({
           )}
         </div>
 
-        {/* Top-Right Wishlist Heart */}
-        <button
-          type="button"
-          aria-label="Save artwork to wishlist"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleWishlist(artwork.id);
-          }}
-          className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition-all cursor-pointer ${
-            isWishlisted ? 'text-red-500' : 'text-stone-600 hover:text-red-500'
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-red-500' : ''}`} />
-        </button>
+        {/* Top-Right Action Buttons (Fullscreen + Wishlist Heart) */}
+        <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
+          {artwork.image && onFullscreen && (
+            <button
+              type="button"
+              aria-label="View artwork fullscreen"
+              onClick={(e) => {
+                e.stopPropagation();
+                onFullscreen(artwork);
+              }}
+              className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm text-stone-700 hover:text-[#091E1A] flex items-center justify-center shadow-sm hover:scale-110 transition-all cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="Save artwork to wishlist"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleWishlist(artwork.id);
+            }}
+            className={`w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition-all cursor-pointer ${
+              isWishlisted ? 'text-red-500' : 'text-stone-600 hover:text-red-500'
+            }`}
+          >
+            <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-red-500' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {/* Card Body */}
