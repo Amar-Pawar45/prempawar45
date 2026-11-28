@@ -62,23 +62,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="home"
       className="relative bg-[#091E1A] text-white overflow-hidden min-h-[500px] sm:min-h-[680px] lg:min-h-[750px] pb-16 sm:pb-24 lg:pb-28 pt-10 sm:pt-14 flex items-center"
     >
-      {/* Ambient Animated Background Canvas */}
+      {/* Atmospheric Gallery Background Image */}
       <div className="absolute inset-0 pointer-events-none">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={currentFrame.src}
-            src={currentFrame.src}
-            alt=""
-            initial={{ opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 0.2, scale: 1.02 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: 'easeOut' }}
-            className="w-full h-full object-cover object-center blur-[2px]"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#051411] via-[#091E1A]/90 to-[#091E1A]/65" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#D4AF37]/15 blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-[28rem] h-[28rem] rounded-full bg-emerald-700/25 blur-3xl" />
+        <img
+          src="/images/banners/hero-bg.jpg"
+          alt=""
+          className="w-full h-full object-cover object-center opacity-80"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#051411]/85 via-[#091E1A]/45 to-[#091E1A]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#051411]/60 via-transparent to-[#051411]/30" />
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl animate-pulse" />
+        <div className="absolute bottom-10 right-10 w-[28rem] h-[28rem] rounded-full bg-emerald-700/15 blur-3xl" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
