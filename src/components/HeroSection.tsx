@@ -198,19 +198,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative w-full max-w-[330px] lg:max-w-[360px] rounded-2xl p-1.5 bg-gradient-to-br from-[#F3D37A]/35 via-white/10 to-[#D4AF37]/25 border border-[#F3D37A]/40 backdrop-blur-xl shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+            className="relative w-full max-w-[360px] lg:max-w-[390px] rounded-[20px] p-1 bg-gradient-to-br from-[#F3D37A]/30 via-white/10 to-[#D4AF37]/20 border border-[#F3D37A]/35 backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,0.65)]"
           >
-            <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-[#061512]">
-              <AnimatePresence>
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#061512]">
+              <AnimatePresence mode="wait">
                 <motion.img
                   key={currentFrame.src}
                   src={currentFrame.src}
                   alt={currentFrame.title}
-                  initial={{ opacity: 0, scale: 1.04 }}
+                  initial={{ opacity: 0, scale: 1.06 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="absolute inset-0 w-full h-full object-cover"
+                  transition={{ duration: 0.7 }}
+                  className="w-full h-full object-cover"
                 />
               </AnimatePresence>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#051411]/95 via-[#051411]/60 to-transparent p-5">
