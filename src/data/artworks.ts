@@ -38,9 +38,9 @@ export const STUDIO_INFO = {
   email: 'pawarprem494@gmail.com',
   instagramHandle: '@art_prem.45',
   instagramUrl: 'https://www.instagram.com/art_prem.45?gwpx=ZGUxNnl3cWc4ZjV4',
-  phoneRaw: '918010061527',
-  phoneShort: '8010061527',
-  phoneDisplay: '+91 80100 61527',
+  phoneRaw: '918010063211',
+  phoneShort: '8010063211',
+  phoneDisplay: '+91 80100 63211',
   location: 'Pune & Sangli Art Studio, Maharashtra, India',
   heroHeadline: 'Original Paintings & Custom On-Demand Art',
   heroSubheadline:
