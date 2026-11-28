@@ -123,7 +123,7 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm overflow-y-auto flex items-start sm:items-center justify-center p-4 py-8"
           onClick={onClose}
         >
           <motion.div
@@ -132,9 +132,9 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
             exit={{ opacity: 0, scale: 0.94, y: 18 }}
             transition={{ type: 'spring', damping: 24, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl bg-[#FFFDF9] border border-[#DFD6C5] shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-lg rounded-3xl bg-[#FFFDF9] border border-[#DFD6C5] shadow-2xl my-auto"
           >
-            <div className="bg-[#091E1A] px-6 py-4 flex items-center justify-between border-b border-[#D4AF37]/25">
+            <div className="bg-[#091E1A] rounded-t-3xl px-6 py-4 flex items-center justify-between border-b border-[#D4AF37]/25">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -212,7 +212,7 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -6, scale: 0.98 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute left-0 right-0 mt-1.5 z-30 rounded-2xl bg-[#091E1A] border border-[#D4AF37]/40 shadow-2xl overflow-hidden max-h-60 overflow-y-auto"
+                      className="absolute left-0 right-0 mt-1.5 z-40 rounded-2xl bg-[#091E1A] border border-[#D4AF37]/45 shadow-[0_20px_50px_rgba(0,0,0,0.45)] max-h-80 overflow-y-auto scrollbar-none"
                     >
                       <div className="p-1.5 space-y-0.5">
                         {ARTWORK_TYPE_OPTIONS.map((opt) => {
@@ -225,23 +225,30 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
                                 setService(opt.value);
                                 setDropdownOpen(false);
                               }}
-                              className={`w-full px-3 py-2.5 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                                 isSelected
                                   ? 'bg-[#D4AF37]/20 text-[#F3D37A] font-semibold'
                                   : 'text-stone-200 hover:bg-white/10'
                               }`}
                             >
-                              <div className="min-w-0">
-                                <div className="text-xs sm:text-sm leading-snug">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span
+                                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                    isSelected ? 'bg-[#F3D37A]' : 'bg-[#D4AF37]/50'
+                                  }`}
+                                />
+                                <span className="text-xs sm:text-[13px] leading-snug truncate">
                                   {opt.label}
-                                </div>
-                                <div className="text-[10px] text-[#D4AF37]/80 mt-0.5">
-                                  {opt.tag}
-                                </div>
+                                </span>
                               </div>
-                              {isSelected && (
-                                <Check className="w-4 h-4 text-[#F3D37A] shrink-0" />
-                              )}
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#F3D37A] font-medium">
+                                  {opt.tag}
+                                </span>
+                                {isSelected && (
+                                  <Check className="w-3.5 h-3.5 text-[#F3D37A]" />
+                                )}
+                              </div>
                             </button>
                           );
                         })}
