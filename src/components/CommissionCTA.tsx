@@ -61,14 +61,14 @@ export const CommissionCTA: React.FC<CommissionCTAProps> = ({ onOpenCommission }
           </div>
 
           {/* Right Column: Balanced Action Panel */}
-          <div className="relative z-10 flex flex-col gap-3 w-full sm:w-auto lg:w-[290px] shrink-0 lg:pl-8 lg:border-l lg:border-[#E6DFD3]">
+          <div className="relative z-10 flex flex-col gap-3 w-full sm:w-auto lg:w-[320px] xl:w-[340px] shrink-0 lg:pl-8 lg:border-l lg:border-[#E6DFD3]">
             <button
               type="button"
               onClick={onOpenCommission}
-              className="group w-full inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 bg-gradient-to-r from-[#D4AF37] via-[#F3D37A] to-[#D4AF37] text-[#091E1A] font-bold text-sm shadow-xl shadow-[#D4AF37]/25 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              className="group w-full inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#F3D37A] to-[#D4AF37] text-[#091E1A] font-bold text-sm whitespace-nowrap shadow-xl shadow-[#D4AF37]/25 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
             >
               <span>Start Custom Commission</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
             </button>
 
             <a
@@ -77,9 +77,9 @@ export const CommissionCTA: React.FC<CommissionCTAProps> = ({ onOpenCommission }
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 bg-[#091E1A] hover:bg-[#0F3D34] text-white font-semibold text-sm shadow-md transition-all active:scale-95 cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 bg-[#091E1A] hover:bg-[#0F3D34] text-white font-semibold text-sm whitespace-nowrap shadow-md transition-all active:scale-95 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
+              <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>Chat on WhatsApp</span>
             </a>
 
