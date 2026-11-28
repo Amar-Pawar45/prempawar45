@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       id="footer"
-      className="bg-[#061512] text-stone-300 pt-16 pb-24 md:pb-12 border-t border-[#D4AF37]/20"
+      className="bg-[#061512] text-stone-300 pt-16 pb-24 md:pb-12 border-t border-[#D4AF37]/20 scroll-mt-20"
     >
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Tier 1: 3-Column Glassmorphic Feature Cards */}

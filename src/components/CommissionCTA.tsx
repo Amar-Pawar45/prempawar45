@@ -15,7 +15,7 @@ const PERKS = [
 
 export const CommissionCTA: React.FC<CommissionCTAProps> = ({ onOpenCommission }) => {
   return (
-    <section id="commission" className="py-16 sm:py-20 relative overflow-hidden bg-gallery-ivory">
+    <section id="commission" className="py-16 sm:py-20 relative overflow-hidden bg-gallery-ivory scroll-mt-20">
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 26 }}

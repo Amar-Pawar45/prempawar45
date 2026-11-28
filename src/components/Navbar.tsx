@@ -40,11 +40,28 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (id: string) => {
+    const wasMobileOpen = mobileOpen;
     onSelectNav(id);
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const scrollToTarget = () => {
+      if (id === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        const header = document.querySelector('header');
+        const headerOffset = header ? header.getBoundingClientRect().height + 8 : 72;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    };
+
+    if (wasMobileOpen) {
+      setTimeout(scrollToTarget, 60);
+    } else {
+      scrollToTarget();
     }
   };
 
@@ -107,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Main Sticky Navbar */}
       <header className="sticky top-0 z-30 transition-all duration-300 bg-[#091E1A]/95 backdrop-blur-md border-b border-white/10 py-3 sm:py-3.5">
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+        <div className="relative z-30 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
           {/* Brand Logo & Wordmark */}
           <button
             type="button"
@@ -196,49 +213,60 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Collapsible Mobile Dropdown */}
+        {/* Overlay Mobile Dropdown (does not shift page layout) */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="md:hidden overflow-hidden border-t border-white/10 bg-[#091E1A]"
-            >
-              <div className="px-4 py-4 space-y-1">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = activeNav === item.id;
-                  return (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setMobileOpen(false)}
+                className="md:hidden fixed inset-0 top-0 z-20 bg-black/50 backdrop-blur-[2px]"
+                aria-hidden="true"
+              />
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className="md:hidden absolute top-full left-0 right-0 z-30 border-t border-white/10 border-b border-[#D4AF37]/25 bg-[#091E1A]/98 backdrop-blur-xl shadow-2xl"
+              >
+                <div className="px-4 py-4 space-y-1">
+                  {NAV_ITEMS.map((item) => {
+                    const isActive = activeNav === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleNavClick(item.id)}
+                        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-[#D4AF37]/15 text-[#F3D37A]'
+                            : 'text-stone-200 hover:bg-white/5 active:bg-white/10'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className="w-4 h-4 opacity-60" />
+                      </button>
+                    );
+                  })}
+                  <div className="pt-3">
                     <button
-                      key={item.id}
                       type="button"
-                      onClick={() => handleNavClick(item.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-[#D4AF37]/15 text-[#F3D37A]'
-                          : 'text-stone-200 hover:bg-white/5'
-                      }`}
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenCommission();
+                      }}
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] text-xs font-bold cursor-pointer active:scale-[0.99] transition-transform"
                     >
-                      <span>{item.label}</span>
-                      <ChevronRight className="w-4 h-4 opacity-60" />
+                      Book Custom Commission
                     </button>
-                  );
-                })}
-                <div className="pt-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenCommission();
-                    }}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] text-xs font-bold"
-                  >
-                    Book Custom Commission
-                  </button>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </header>

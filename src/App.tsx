@@ -126,7 +126,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* Section 5: Featured Paintings & Custom Creations Grid */}
-        <section id="featured" className="py-12 sm:py-16 bg-white">
+        <section id="featured" className="py-12 sm:py-16 bg-white scroll-mt-20">
           <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -201,7 +201,7 @@ export const App: React.FC = () => {
         {/* Section 6: New Arrivals & Custom Commissions */}
         <section
           id="new-arrivals"
-          className="py-12 sm:py-20 bg-[#F4EFE6]/60 border-t border-[#E6DFD3]"
+          className="py-12 sm:py-20 bg-[#F4EFE6]/60 border-t border-[#E6DFD3] scroll-mt-20"
         >
           <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
             <motion.div
