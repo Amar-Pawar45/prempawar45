@@ -7,12 +7,12 @@
     background-color: #faf7f2;
     color: #132a24;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   #root {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

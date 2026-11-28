@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail,
@@ -38,6 +38,32 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCommission,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const header = document.querySelector('header');
+      const offset = (header ? header.getBoundingClientRect().height : 68) + 40;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (docHeight - scrollBottom < 80) {
+        onSelectNav('footer');
+        return;
+      }
+
+      let current = 'home';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          current = item.id;
+        }
+      }
+      onSelectNav(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [onSelectNav]);
 
   const handleNavClick = (id: string) => {
     const wasMobileOpen = mobileOpen;
@@ -241,60 +267,64 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Overlay Mobile Dropdown (does not shift page layout) */}
         <AnimatePresence>
           {mobileOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setMobileOpen(false)}
-                className="md:hidden fixed inset-0 top-0 z-20 bg-black/50 backdrop-blur-[2px]"
-                aria-hidden="true"
-              />
-              <motion.div
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="md:hidden absolute top-full left-0 right-0 z-30 border-t border-white/10 border-b border-[#D4AF37]/25 bg-[#091E1A]/98 backdrop-blur-xl shadow-2xl"
-              >
-                <div className="px-4 py-4 space-y-1">
-                  {NAV_ITEMS.map((item) => {
-                    const isActive = activeNav === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleNavClick(item.id)}
-                        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                          isActive
-                            ? 'bg-[#D4AF37]/15 text-[#F3D37A]'
-                            : 'text-stone-200 hover:bg-white/5 active:bg-white/10'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <ChevronRight className="w-4 h-4 opacity-60" />
-                      </button>
-                    );
-                  })}
-                  <div className="pt-3">
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="md:hidden absolute top-full left-0 right-0 z-30 border-t border-white/10 border-b border-[#D4AF37]/25 bg-[#091E1A]/98 backdrop-blur-xl shadow-2xl"
+            >
+              <div className="px-4 py-4 space-y-1">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeNav === item.id;
+                  return (
                     <button
+                      key={item.id}
                       type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onOpenCommission();
-                      }}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] text-xs font-bold cursor-pointer active:scale-[0.99] transition-transform"
+                      onClick={() => handleNavClick(item.id)}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#D4AF37]/15 text-[#F3D37A]'
+                          : 'text-stone-200 hover:bg-white/5 active:bg-white/10'
+                      }`}
                     >
-                      Book Custom Commission
+                      <span>{item.label}</span>
+                      <ChevronRight className="w-4 h-4 opacity-60" />
                     </button>
-                  </div>
+                  );
+                })}
+                <div className="pt-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenCommission();
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D37A] text-[#091E1A] text-xs font-bold cursor-pointer active:scale-[0.99] transition-transform"
+                  >
+                    Book Custom Commission
+                  </button>
                 </div>
-              </motion.div>
-            </>
+              </div>
+            </motion.div>
           )}
         </AnimatePresence>
       </header>
+
+      {/* Full-Viewport Backdrop for Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMobileOpen(false)}
+            className="md:hidden fixed inset-0 z-20 bg-black/50 backdrop-blur-[2px]"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Fixed Floating Mobile Bottom Dock */}
       <nav
