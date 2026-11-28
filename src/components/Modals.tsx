@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -10,8 +10,53 @@ import {
   ArrowRight,
   Frame,
   MessageCircle,
+  ChevronDown,
+  Check,
 } from 'lucide-react';
 import { STUDIO_INFO, getWhatsAppUrl, type ArtworkItem } from '../data/artworks';
+
+const ARTWORK_TYPE_OPTIONS = [
+  {
+    value: 'Heritage / Chhatrapati Shivaji Maharaj Painting (Custom Size)',
+    label: 'Heritage / Chhatrapati Shivaji Maharaj Painting',
+    tag: 'Custom Size',
+  },
+  {
+    value: 'Custom Portrait / Figurative Oil Painting (From ₹5,000)',
+    label: 'Custom Portrait / Figurative Oil Painting',
+    tag: 'From ₹5,000',
+  },
+  {
+    value: 'Seven Horses / Royal Tusker Vastu Painting (Custom Size)',
+    label: 'Seven Horses / Royal Tusker Vastu Painting',
+    tag: 'Custom Size',
+  },
+  {
+    value: 'Custom Nature & Landscape Painting (Watercolor / Oil)',
+    label: 'Custom Nature & Landscape Painting',
+    tag: 'Watercolor / Oil',
+  },
+  {
+    value: 'Contemporary / Folk Motif Custom Canvas',
+    label: 'Contemporary / Folk Motif Custom Canvas',
+    tag: 'Bespoke',
+  },
+  {
+    value: 'Customised Wedding Antarpat (Single / Double-Sided)',
+    label: 'Customised Wedding Antarpat',
+    tag: 'Single / Double',
+  },
+  {
+    value: 'Custom Pencil / Stippling Portrait Sketch',
+    label: 'Custom Pencil / Stippling Portrait Sketch',
+    tag: 'Handmade',
+  },
+  {
+    value: 'Other',
+    label: 'Other (Specify Your Custom Idea)',
+    tag: 'Custom',
+  },
+];
 
 export interface CartItem {
   artwork: ArtworkItem;
@@ -33,12 +78,24 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [service, setService] = useState(initialCategory);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [otherType, setOtherType] = useState('');
   const [sizeNotes, setSizeNotes] = useState('');
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (initialCategory) setService(initialCategory);
   }, [initialCategory]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,24 +182,73 @@ export const CommissionModal: React.FC<CommissionModalProps> = ({
                 </div>
               </div>
 
-              <div>
+              <div ref={dropdownRef} className="relative">
                 <label className="block text-xs font-bold text-[#132A24] mb-1">
                   Custom Artwork Type *
                 </label>
-                <select
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8CEBE] text-sm focus:outline-none focus:border-[#D4AF37]"
+                <button
+                  type="button"
+                  onClick={() => setDropdownOpen((prev) => !prev)}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    dropdownOpen
+                      ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/20'
+                      : 'border-[#D8CEBE] hover:border-[#D4AF37]'
+                  }`}
                 >
-                  <option>Heritage / Chhatrapati Shivaji Maharaj Painting (Custom Size)</option>
-                  <option>Custom Portrait / Figurative Oil Painting (From ₹5,000)</option>
-                  <option>Seven Horses / Royal Tusker Vastu Painting (Custom Size)</option>
-                  <option>Custom Nature &amp; Landscape Painting (Watercolor / Oil)</option>
-                  <option>Contemporary / Folk Motif Custom Canvas</option>
-                  <option>Customised Wedding Antarpat (Single / Double-Sided)</option>
-                  <option>Custom Pencil / Stippling Portrait Sketch</option>
-                  <option value="Other">Other (Specify Your Custom Idea)</option>
-                </select>
+                  <span className="truncate font-medium text-[#132A24]">
+                    {ARTWORK_TYPE_OPTIONS.find((o) => o.value === service)?.label ?? service}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#6B705C] shrink-0 transition-transform duration-200 ${
+                      dropdownOpen ? 'rotate-180 text-[#9A7B16]' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {dropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                      transition={{ duration: 0.18 }}
+                      className="absolute left-0 right-0 mt-1.5 z-30 rounded-2xl bg-[#091E1A] border border-[#D4AF37]/40 shadow-2xl overflow-hidden max-h-60 overflow-y-auto"
+                    >
+                      <div className="p-1.5 space-y-0.5">
+                        {ARTWORK_TYPE_OPTIONS.map((opt) => {
+                          const isSelected = service === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              onClick={() => {
+                                setService(opt.value);
+                                setDropdownOpen(false);
+                              }}
+                              className={`w-full px-3 py-2.5 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#D4AF37]/20 text-[#F3D37A] font-semibold'
+                                  : 'text-stone-200 hover:bg-white/10'
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <div className="text-xs sm:text-sm leading-snug">
+                                  {opt.label}
+                                </div>
+                                <div className="text-[10px] text-[#D4AF37]/80 mt-0.5">
+                                  {opt.tag}
+                                </div>
+                              </div>
+                              {isSelected && (
+                                <Check className="w-4 h-4 text-[#F3D37A] shrink-0" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               <AnimatePresence>
