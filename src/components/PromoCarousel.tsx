@@ -31,7 +31,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({ onExploreCategory 
       transition={{ duration: 0.55 }}
       className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8"
     >
-      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#D4AF37]/25 bg-[#091E1A] aspect-[16/9] sm:aspect-[24/9] lg:aspect-[24/8]">
+      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#D4AF37]/25 bg-[#091E1A] min-h-[250px] sm:min-h-0 sm:aspect-[24/9] lg:aspect-[24/8]">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.title}
@@ -51,7 +51,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({ onExploreCategory 
         </AnimatePresence>
 
         {/* Slide Content */}
-        <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-12 lg:px-16 max-w-2xl">
+        <div className="relative z-10 h-full flex flex-col justify-center px-5 pt-6 pb-12 sm:py-0 sm:px-12 lg:px-16 max-w-2xl">
           <motion.span
             key={`tag-${index}`}
             initial={{ opacity: 0, x: -12 }}

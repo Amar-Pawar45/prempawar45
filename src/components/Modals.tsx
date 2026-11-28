@@ -664,13 +664,13 @@ export const FloatingWhatsAppButton: React.FC = () => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat on WhatsApp"
-    className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
+    className="fixed bottom-22 sm:bottom-6 right-3.5 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
   >
     <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25 pointer-events-none" />
     <svg
       viewBox="0 0 32 32"
       fill="currentColor"
-      className="w-7 h-7 relative z-10"
+      className="w-6 h-6 sm:w-7 sm:h-7 relative z-10"
       aria-hidden="true"
     >
       <path d="M16.002 2.667C8.638 2.667 2.668 8.637 2.668 16c0 2.353.615 4.65 1.784 6.674L2.668 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333c7.364 0 13.334-5.97 13.334-13.333S23.366 2.667 16.002 2.667zm7.756 18.815c-.325.915-1.908 1.751-2.633 1.86-.672.101-1.523.144-2.456-.153-.566-.18-1.292-.42-2.226-.823-3.916-1.691-6.473-5.637-6.669-5.897-.195-.26-1.592-2.118-1.592-4.041 0-1.922 1.007-2.867 1.364-3.257.358-.391.78-.488 1.04-.488.26 0 .52.002.748.013.24.012.562-.091.879.671.325.781 1.105 2.7 1.202 2.895.098.195.163.423.033.683-.13.26-.195.423-.391.651-.195.228-.411.509-.586.683-.195.195-.399.406-.171.797.228.39 1.012 1.67 2.173 2.705 1.492 1.331 2.751 1.744 3.142 1.939.39.195.618.163.846-.098.228-.26.975-1.138 1.235-1.528.26-.391.52-.325.878-.195.358.13 2.277 1.074 2.668 1.269.39.195.651.293.748.456.098.163.098.943-.227 1.858z" />
