@@ -51,6 +51,11 @@ const ARTWORK_TYPE_OPTIONS = [
     tag: 'Handmade',
   },
   {
+    value: 'Custom Blood Portrait (Single / Couple / Family)',
+    label: 'Custom Blood Portrait',
+    tag: 'Bespoke',
+  },
+  {
     value: 'Other',
     label: 'Other (Specify Your Custom Idea)',
     tag: 'Custom',
