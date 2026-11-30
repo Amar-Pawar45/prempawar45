@@ -19,22 +19,22 @@ interface HeroSectionProps {
 
 const SHOWCASE_FRAMES = [
   {
-    src: '/images/artworks/collection/art-19.jpg?v=2',
+    src: '/images/artworks/collection/collection-06.jpg',
     title: 'Chhatrapati Shivaji Maharaj Royal Canvas',
     tag: 'New Arrival • Royal Heritage',
   },
   {
-    src: '/images/artworks/collection/art-01.jpg',
+    src: '/images/artworks/collection/collection-03.jpg',
     title: 'Royal Tusker in Cobalt & Ochre',
     tag: 'Wildlife & Vastu • Framed Original',
   },
   {
-    src: '/images/artworks/collection/art-02.jpg',
+    src: '/images/artworks/collection/collection-23.jpg',
     title: 'Seven Galloping Horses in Motion',
     tag: 'Vastu Favorite • Custom Sizes',
   },
   {
-    src: '/images/artworks/collection/art-26.jpg',
+    src: '/images/artworks/collection/collection-27.jpg',
     title: 'Misty Sahyadri Valley Watercolor',
     tag: 'New Arrival • Landscape Series',
   },
